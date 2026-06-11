@@ -1,0 +1,16 @@
+{
+  "name": "audio-innovation-agent",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "seed": "node scripts/seed.js",
+    "export": "node scripts/export.js",
+    "scrape": "node scripts/run-scrape.js",
+    "start": "node --env-file-if-exists=.env server.js"
+  },
+  "dependencies": {
+    "better-sqlite3": "^11.10.0",
+    "express": "^4.19.2"
+  }
+}

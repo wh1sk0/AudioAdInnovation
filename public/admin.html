@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Audio Innovation Admin</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="bg-glow"></div>
+    <header class="hero admin-hero">
+      <div>
+        <p class="eyebrow">Studio Resonate · Admin</p>
+        <h1>Library Admin</h1>
+        <p class="subhead">Create, update, and verify campaigns, patterns, and sources.</p>
+      </div>
+      <div class="hero-card">
+        <div class="hero-card-title">Admin Tips</div>
+        <div class="hero-card-body">
+          <div class="stat">
+            <span class="stat-label">Source of Truth</span>
+            <span class="stat-value">SQLite</span>
+          </div>
+          <div class="stat">
+            <span class="stat-label">Auth</span>
+            <span class="stat-value">Basic</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="admin-grid">
+      <section class="panel">
+        <div class="panel-header">
+          <h2>Scrape Queue</h2>
+          <p>Ingest candidate campaigns from tracked sources, then approve or dismiss.</p>
+        </div>
+        <div class="form-row">
+          <label>Minimum score to ingest (0-50)</label>
+          <div class="scrape-controls">
+            <input id="scrapeThreshold" type="number" min="0" max="50" value="24" />
+            <button id="runScrapeBtn" type="button">Run Scrape</button>
+            <button id="reEnrichBtn" type="button" class="ghost">Re-score Queue</button>
+          </div>
+        </div>
+        <div id="scrapeSummary" class="scrape-summary"></div>
+        <div id="candidateList" class="candidate-list"></div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-header">
+          <h2>Campaign Editor</h2>
+          <p>Select a campaign to edit, or create a new one.</p>
+        </div>
+        <div class="form-row">
+          <label>Pick campaign</label>
+          <select id="campaignSelect"></select>
+        </div>
+        <form id="campaignForm" class="form-grid">
+          <input type="hidden" id="campaignId" />
+          <div class="form-row">
+            <label>Name</label>
+            <input id="campaignName" required />
+          </div>
+          <div class="form-row">
+            <label>Brand</label>
+            <input id="campaignBrand" required />
+          </div>
+          <div class="form-row">
+            <label>Agency</label>
+            <input id="campaignAgency" required />
+          </div>
+          <div class="form-row">
+            <label>Year</label>
+            <input id="campaignYear" type="number" min="2000" max="2100" required />
+          </div>
+          <div class="form-row">
+            <label>Summary</label>
+            <textarea id="campaignSummary" rows="4" required></textarea>
+          </div>
+          <div class="form-row">
+            <label>Thumbnail URL</label>
+            <input id="campaignThumbnailUrl" type="url" placeholder="https://..." />
+          </div>
+          <div class="form-row">
+            <label>Brand Logo URL</label>
+            <input id="campaignBrandLogoUrl" type="url" placeholder="https://..." />
+          </div>
+          <div class="form-row">
+            <label>Case Film URL (YouTube/Vimeo)</label>
+            <input id="campaignCaseFilmUrl" type="url" placeholder="https://..." />
+          </div>
+          <div class="form-row">
+            <label>Deep Dive URL</label>
+            <input id="campaignDeepDiveUrl" type="url" placeholder="https://..." />
+          </div>
+          <div class="form-row">
+            <label>Deep Dive Label</label>
+            <input id="campaignDeepDiveLabel" placeholder="Publisher: Article Title" />
+          </div>
+          <div class="form-row">
+            <label>Awards (comma separated)</label>
+            <input id="campaignAwards" />
+          </div>
+          <div class="form-row">
+            <label>Verification</label>
+            <select id="campaignVerification">
+              <option value="verified">Verified</option>
+              <option value="unverified">Unverified</option>
+            </select>
+          </div>
+          <div class="form-row">
+            <label>Patterns</label>
+            <select id="campaignPatterns" multiple></select>
+          </div>
+          <div class="form-row">
+            <label>Scores</label>
+            <div class="score-inputs">
+              <input id="scoreNovelty" type="number" min="0" max="10" step="1" placeholder="Novelty" required />
+              <input id="scoreAudio" type="number" min="0" max="10" step="1" placeholder="Audio" required />
+              <input id="scoreExecution" type="number" min="0" max="10" step="1" placeholder="Execution" required />
+              <input id="scoreImpact" type="number" min="0" max="10" step="1" placeholder="Impact" required />
+              <input id="scoreTransfer" type="number" min="0" max="10" step="1" placeholder="Transfer" required />
+            </div>
+          </div>
+          <div class="form-actions">
+            <button type="submit" id="saveCampaign">Save Campaign</button>
+            <button type="button" class="ghost" id="autoFillMediaBtn">Auto-fill Media</button>
+            <button type="button" class="ghost" id="forceRefreshMediaBtn">Force Refresh Media</button>
+            <button type="button" class="ghost" id="autoFillAllMediaBtn">Auto-fill All Campaigns</button>
+            <button type="button" class="ghost" id="newCampaign">New</button>
+            <button type="button" class="danger" id="deleteCampaign">Delete</button>
+          </div>
+          <div id="mediaAutofillStatus" class="scrape-summary"></div>
+        </form>
+      </section>
+
+      <section class="panel">
+        <div class="panel-header">
+          <h2>Sources</h2>
+          <p>Attach sources to the selected campaign.</p>
+        </div>
+        <div id="sourceList" class="source-list"></div>
+        <form id="sourceForm" class="form-grid">
+          <div class="form-row">
+            <label>Title</label>
+            <input id="sourceTitle" required />
+          </div>
+          <div class="form-row">
+            <label>Publisher</label>
+            <input id="sourcePublisher" required />
+          </div>
+          <div class="form-row">
+            <label>URL (optional)</label>
+            <input id="sourceUrl" />
+          </div>
+          <div class="form-row">
+            <label>Type</label>
+            <select id="sourceType">
+              <option value="primary">Primary</option>
+              <option value="secondary">Secondary</option>
+              <option value="tertiary">Tertiary</option>
+              <option value="internal">Internal</option>
+            </select>
+          </div>
+          <div class="form-actions">
+            <button type="submit">Add Source</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="panel">
+        <div class="panel-header">
+          <h2>Pattern Editor</h2>
+          <p>Add new patterns to the library.</p>
+        </div>
+        <form id="patternForm" class="form-grid">
+          <div class="form-row">
+            <label>Name</label>
+            <input id="patternName" required />
+          </div>
+          <div class="form-row">
+            <label>Definition</label>
+            <textarea id="patternDefinition" rows="3" required></textarea>
+          </div>
+          <div class="form-row">
+            <label>Ingredients (comma separated)</label>
+            <input id="patternIngredients" />
+          </div>
+          <div class="form-row">
+            <label>Examples (comma separated)</label>
+            <input id="patternExamples" />
+          </div>
+          <div class="form-row">
+            <label>Risks (comma separated)</label>
+            <input id="patternRisks" />
+          </div>
+          <div class="form-actions">
+            <button type="submit">Add Pattern</button>
+          </div>
+        </form>
+      </section>
+    </main>
+
+    <footer>
+      <p><a href="/">Back to Library</a></p>
+    </footer>
+
+    <script src="/admin.js"></script>
+  </body>
+</html>

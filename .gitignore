@@ -1,0 +1,9 @@
+node_modules/
+.env
+*.env
+db/
+data/
+*.log
+*.docx
+.DS_Store
+archive/

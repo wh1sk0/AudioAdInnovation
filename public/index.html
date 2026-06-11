@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Audio Innovation Pattern Library</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="bg-glow"></div>
+    <header class="hero">
+      <div>
+        <p class="eyebrow">Studio Resonate</p>
+        <h1>Audio Innovation Radar</h1>
+        <p class="subhead">An internal system that collects audio-led campaign examples, verifies the strongest ones, and turns them into usable answers about who is leading in audio innovation.</p>
+      </div>
+      <div class="hero-stats">
+        <div class="hero-stat">
+          <span class="hero-stat-value" id="patternCount">&mdash;</span>
+          <span class="hero-stat-label">Patterns</span>
+        </div>
+        <div class="hero-stat">
+          <span class="hero-stat-value" id="campaignCount">&mdash;</span>
+          <span class="hero-stat-label">Campaigns</span>
+        </div>
+        <div class="hero-stat">
+          <span class="hero-stat-value" id="verifiedCount">&mdash;</span>
+          <span class="hero-stat-label">Verified</span>
+        </div>
+      </div>
+    </header>
+
+    <nav class="tab-bar" role="tablist">
+      <button class="tab" role="tab" aria-selected="false" data-tab="analyst">Ask</button>
+      <button class="tab active" role="tab" aria-selected="true" data-tab="campaigns">Library</button>
+      <button class="tab" role="tab" aria-selected="false" data-tab="patterns">Patterns</button>
+    </nav>
+
+    <main>
+      <section class="system-overview">
+        <div class="system-overview-card">
+          <p class="detail-section-title">What this is</p>
+          <h2>One source of truth for audio innovation</h2>
+          <p>This product does three jobs: it gathers new campaign examples, keeps a reviewed library of the best ones, and turns that evidence into strategic answers for the team.</p>
+        </div>
+        <div id="systemStatusCard" class="system-status-card">
+          <p class="detail-section-title">System status</p>
+          <div id="systemStatusContent">Loading status…</div>
+        </div>
+      </section>
+
+      <section id="tab-analyst" class="tab-panel">
+        <div class="analyst-intro">
+          <div>
+            <p class="eyebrow">Evidence-Backed Analyst</p>
+            <h2>Ask Strategic Questions</h2>
+            <p class="analyst-subhead">Use the verified library to answer who is leading, who is novel, and which audio patterns are gaining real traction.</p>
+          </div>
+          <button id="copyAnalystBrief" class="analyst-copy-btn" type="button">Copy Brief</button>
+        </div>
+
+        <div class="analyst-question-bar" id="analystQuestionBar">
+          <button class="analyst-question active" data-question="innovative-agencies" type="button">Most innovative agencies</button>
+          <button class="analyst-question" data-question="novel-brands" type="button">Most novel brands</button>
+          <button class="analyst-question" data-question="participatory-leaders" type="button">Participatory leaders</button>
+          <button class="analyst-question" data-question="accessibility-leaders" type="button">Accessibility leaders</button>
+          <button class="analyst-question" data-question="consistent-vs-experimental" type="button">Consistent vs experimental</button>
+        </div>
+
+        <div class="analyst-filter-bar">
+          <select id="analystEntityFilter">
+            <option value="agency">Agencies</option>
+            <option value="brand">Brands</option>
+          </select>
+          <select id="analystWindowFilter">
+            <option value="all">All years</option>
+            <option value="3y">Last 3 years</option>
+            <option value="5y">Last 5 years</option>
+          </select>
+          <select id="analystVerificationFilter">
+            <option value="verified">Verified only</option>
+            <option value="all">Include unverified</option>
+          </select>
+          <select id="analystPatternFilter">
+            <option value="">All patterns</option>
+          </select>
+        </div>
+
+        <div id="analystSummary" class="analyst-summary-card"></div>
+        <div id="analystSecondarySummary" class="analyst-secondary hidden"></div>
+        <div id="analystResults" class="analyst-grid"></div>
+      </section>
+
+      <section id="tab-campaigns" class="tab-panel active">
+        <div class="filter-bar">
+          <div class="filter-bar-inner">
+            <input id="searchInput" type="search" placeholder="Search campaigns, brands, agencies..." />
+            <select id="patternFilter"><option value="">All patterns</option></select>
+            <select id="brandFilter"><option value="">All brands</option></select>
+            <select id="agencyFilter"><option value="">All agencies</option></select>
+            <select id="yearFilter"><option value="">All years</option></select>
+            <select id="verificationFilter">
+              <option value="">All statuses</option>
+              <option value="verified">Verified</option>
+              <option value="unverified">Unverified</option>
+            </select>
+            <button id="clearFilters" class="filter-clear" type="button">Clear</button>
+          </div>
+          <div class="filter-result-count">Showing <strong id="resultCount">0</strong> campaigns</div>
+        </div>
+        <div id="campaignGrid" class="campaign-grid"></div>
+      </section>
+
+      <section id="tab-patterns" class="tab-panel">
+        <div class="pattern-intro">
+          <p>These patterns explain how the work actually works. They are reusable creative mechanics, not just categories or tags.</p>
+        </div>
+        <div id="patternGrid" class="pattern-grid"></div>
+      </section>
+    </main>
+
+    <footer>
+      <p>Internal use only &middot; <a href="/admin.html">Admin</a></p>
+    </footer>
+
+    <div id="campaignModal" class="modal-overlay hidden">
+      <div id="campaignModalBackdrop" class="modal-backdrop"></div>
+      <div class="modal-container">
+        <button id="campaignModalClose" class="modal-close" type="button" aria-label="Close">&times;</button>
+        <div id="campaignModalBody"></div>
+      </div>
+    </div>
+
+    <script src="/app.js"></script>
+  </body>
+</html>
